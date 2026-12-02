@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TicketHub</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">TicketHub</div>
+    <div id="userBar" class="user-bar hidden">
+        <span id="userBadge" class="badge"></span>
+        <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+    <div id="alertBox" class="alert hidden" role="alert"></div>
+
+    <!-- Auth Section -->
+    <section id="authSection" class="card">
+        <div class="tabs">
+            <button id="tabLogin" class="tab active" type="button">Login</button>
+            <button id="tabRegister" class="tab" type="button">Register</button>
+        </div>
+
+        <div class="demo-bar">
+            <span class="muted">Quick fill:</span>
+            <button type="button" class="btn btn-sm" data-demo="customer">Customer</button>
+            <button type="button" class="btn btn-sm" data-demo="organizer">Organizer</button>
+            <button type="button" class="btn btn-sm" data-demo="admin">Admin</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+            <label>Username
+                <input type="text" name="username" required />
+            </label>
+            <label>Password
+                <input type="password" name="password" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="stack hidden">
+            <label>Full Name
+                <input type="text" name="fullName" required />
+            </label>
+            <label>Username
+                <input type="text" name="username" required />
+            </label>
+            <label>Password
+                <input type="password" name="password" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Create Customer Account</button>
+        </form>
+    </section>
+
+    <!-- App Section -->
+    <section id="appSection" class="hidden">
+        <nav class="nav-pills">
+            <button class="pill active" data-view="eventsView" type="button">Events</button>
+            <button class="pill" data-view="reservationsView" type="button">Reservations</button>
+            <button class="pill admin-only hidden" data-view="adminView" type="button">Admin & Stats</button>
+            <button class="pill" data-view="jwtView" type="button">JWT</button>
+        </nav>
+
+        <!-- Events View -->
+        <div id="eventsView" class="view">
+            <div class="toolbar">
+                <input id="searchInput" type="search" placeholder="Search events..." />
+                <button id="searchBtn" class="btn" type="button">Search</button>
+                <button id="newEventBtn" class="btn btn-primary staff-only hidden" type="button">+ New event</button>
+            </div>
+
+            <form id="eventForm" class="card stack hidden">
+                <h3 id="eventFormTitle">Create Event</h3>
+                <input type="hidden" name="id" />
+                <label>Title <input type="text" name="title" required /></label>
+                <label>Venue <input type="text" name="venue" required /></label>
+                <label>Description <input type="text" name="description" /></label>
+                <label>Date & Time <input type="datetime-local" name="eventDate" required /></label>
+                <label>Total Seats <input type="number" name="totalSeats" min="1" required /></label>
+                <label>Price (Rs.) <input type="number" name="price" min="0" step="0.01" required /></label>
+                <div class="row">
+                    <button type="submit" class="btn btn-primary">Save Event</button>
+                    <button type="button" id="cancelEventFormBtn" class="btn btn-ghost">Cancel</button>
+                </div>
+            </form>
+
+            <div id="eventsGrid" class="grid"></div>
+        </div>
+
+        <!-- Reservations View -->
+        <div id="reservationsView" class="view hidden">
+            <div class="row between">
+                <h2>Reservations</h2>
+                <button id="refreshReservationsBtn" class="btn btn-sm" type="button">Refresh</button>
+            </div>
+            <div id="reservationsList" class="stack"></div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="adminView" class="view hidden">
+            <h2>System Statistics</h2>
+            <div id="statsCards" class="grid stats-grid"></div>
+
+            <h3>Users</h3>
+            <div id="usersList" class="stack"></div>
+        </div>
+
+        <!-- JWT Inspector View -->
+        <div id="jwtView" class="view hidden">
+            <div class="card stack">
+                <h3>JWT Inspector & Tamper Test</h3>
+                <label>Token
+                    <textarea id="jwtRaw" rows="4"></textarea>
+                </label>
+                <div class="row">
+                    <button id="applyJwtBtn" class="btn btn-primary" type="button">Apply Token</button>
+                    <button id="tamperJwtBtn" class="btn" type="button">Tamper Payload (Test Rejection)</button>
+                </div>
+                <pre id="jwtDecoded" class="code-box"></pre>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
